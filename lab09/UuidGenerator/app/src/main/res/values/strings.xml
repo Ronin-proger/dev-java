@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UuidGenerator</string>
+    <string name="press_button">Нажмите «Сгенерировать»</string>
+    <string name="generate">Сгенерировать UUID</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано</string>
+    <string name="nothing_to_copy">Сначала сгенерируйте UUID</string>
+</resources>
