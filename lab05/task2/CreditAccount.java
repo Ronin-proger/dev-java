@@ -19,8 +19,19 @@ public class CreditAccount extends Account {
             System.out.println("Сумма перевода должна быть больше 0");
             return;
         }
+//        balance -= amount;
+//        account.addMoney(amount);
+//        System.out.println("Перевод с кредитного счета: " + amount
+//                + ", баланс: " + balance);
+        int before = balance;
         balance -= amount;
+        int receiverBefore = account.getBalance();
         account.addMoney(amount);
+        if (account.getBalance() == receiverBefore) {
+            balance = before;
+            System.out.println("Перевод с кредитного счета не выполнен");
+            return;
+        }
         System.out.println("Перевод с кредитного счета: " + amount
                 + ", баланс: " + balance);
     }

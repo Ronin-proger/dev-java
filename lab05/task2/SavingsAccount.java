@@ -17,8 +17,18 @@ public class SavingsAccount extends Account {
             System.out.println("Недостаточно средств на сберегательном счете");
             return;
         }
+//        balance -= amount;
+//        account.addMoney(amount);
+//        System.out.println("Перевод со сберегательного счета: " + amount);
+        int before = balance;
         balance -= amount;
+        int receiverBefore = account.getBalance();
         account.addMoney(amount);
+        if (account.getBalance() == receiverBefore) {
+            balance = before;
+            System.out.println("Перевод со сберегательного счета не выполнен");
+            return;
+        }
         System.out.println("Перевод со сберегательного счета: " + amount);
     }
 

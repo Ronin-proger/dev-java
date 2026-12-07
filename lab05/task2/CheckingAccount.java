@@ -26,8 +26,18 @@ public class CheckingAccount extends Account {
             System.out.println("Недостаточно средств на расчетном счете");
             return;
         }
+//        balance -= amount;
+//        account.addMoney(amount);
+//        System.out.println("Перевод с расчетного счета: " + amount);
+        int before = balance;
         balance -= amount;
+        int receiverBefore = account.getBalance();
         account.addMoney(amount);
+        if (account.getBalance() == receiverBefore) {
+            balance = before;
+            System.out.println("Перевод с расчетного счета не выполнен");
+            return;
+        }
         System.out.println("Перевод с расчетного счета: " + amount);
     }
 
