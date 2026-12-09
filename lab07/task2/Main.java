@@ -21,6 +21,8 @@ public class Main {
             }
 
             if (floor == 0) {
+//                break;
+                floors.add(0);
                 break;
             }
 
