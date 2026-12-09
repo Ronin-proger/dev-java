@@ -4,18 +4,18 @@ public class Main {
 
     public static void main(String[] args)
             throws UserNotFoundException, AccessDeniedException {
-        Scanner scanner = new Scanner(System.in);
+//        Scanner scanner = new Scanner(System.in);
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.println("Введите логин:");
+            String login = scanner.nextLine().trim();
+            System.out.println("Введите пароль:");
+            String password = scanner.nextLine().trim();
 
-        System.out.println("Введите логин:");
-        String login = scanner.nextLine().trim();
-        System.out.println("Введите пароль:");
-        String password = scanner.nextLine().trim();
-
-        User user = getUserByLoginAndPassword(login, password);
-        validateUser(user);
-        System.out.println("Доступ предоставлен");
-
-        scanner.close();
+            User user = getUserByLoginAndPassword(login, password);
+            validateUser(user);
+            System.out.println("Доступ предоставлен");
+        }
+//        scanner.close();
     }
 
     public static User[] getUsers() {
