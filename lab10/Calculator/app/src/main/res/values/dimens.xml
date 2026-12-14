@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- <dimen name="pad_screen">8dp</dimen> -->
+    <dimen name="pad_screen">6dp</dimen>
+    <!-- <dimen name="pad_display">12dp</dimen> -->
+    <dimen name="pad_display">16dp</dimen>
+    <!-- <dimen name="btn_margin">4dp</dimen> -->
+    <dimen name="btn_margin">3dp</dimen>
+    <dimen name="text_expr">18sp</dimen>
+    <!-- <dimen name="text_result">36sp</dimen> -->
+    <dimen name="text_result">48sp</dimen>
+    <!-- <dimen name="text_btn">20sp</dimen> -->
+    <dimen name="text_btn">18sp</dimen>
+    <dimen name="btn_radius">6dp</dimen>
+</resources>

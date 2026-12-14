@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple_500">#FF455A64</color>
+    <!-- <color name="display_bg">#FF263238</color> -->
+    <color name="display_bg">#FF202020</color>
+    <color name="screen_bg">#FF202020</color>
+    <!-- <color name="expr_color">#FFB0BEC5</color> -->
+    <color name="expr_color">#FFA0A0A0</color>
+    <color name="result_color">#FFFFFFFF</color>
+    <!-- <color name="btn_num">#FF37474F</color> -->
+    <color name="btn_num">#FF323232</color>
+    <!-- <color name="btn_op">#FF546E7A</color> -->
+    <color name="btn_op">#FF3B3B3B</color>
+    <!-- <color name="btn_eq">#FF00897B</color> -->
+    <color name="btn_eq">#FF60CDFF</color>
+    <color name="btn_eq_text">#FF000000</color>
+    <color name="btn_text">#FFFFFFFF</color>
+</resources>

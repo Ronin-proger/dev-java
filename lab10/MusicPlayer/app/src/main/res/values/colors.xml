@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple_500">#FF455A64</color>
+    <!-- <color name="cover_bg">#FFECEFF1</color> -->
+    <color name="cover_bg">#FF24303A</color>
+    <color name="cover_inner">#FF1A242E</color>
+    <color name="cover_stroke">#FF3A4A58</color>
+    <!-- <color name="screen_bg">#FF171D24</color> -->
+    <color name="screen_bg">#FF171D24</color>
+    <color name="grad_top">#FF2A3644</color>
+    <color name="grad_mid">#FF1B232C</color>
+    <color name="grad_bottom">#FF12171D</color>
+    <color name="text_main">#FFE8ECF0</color>
+    <color name="text_muted">#FF8A96A3</color>
+    <color name="accent">#FF4F8FC9</color>
+    <color name="btn_bg">#FF2B3845</color>
+    <color name="btn_stroke">#FF405060</color>
+</resources>
+

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MusicPlayer</string>
+    <!-- <string name="now_playing">Сейчас играет</string> -->
+    <!-- <string name="track_title">Ночной город</string> -->
+    <string name="track_title">Title</string>
+    <string name="track_artist">Artist</string>
+    <!-- <string name="cover_label">обложка</string> -->
+    <string name="time_start">0:00</string>
+    <string name="time_end">0:00</string>
+    <!-- <string name="btn_prev">Назад</string> -->
+    <!-- <string name="btn_play">Играть</string> -->
+    <!-- <string name="btn_pause">Пауза</string> -->
+    <!-- <string name="btn_next">Вперёд</string> -->
+</resources>

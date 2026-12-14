@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- android:padding="@dimen/pad_screen" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_bg"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/pad_screen"
+    android:paddingTop="28dp"
+    android:paddingRight="@dimen/pad_screen"
+    android:paddingBottom="@dimen/pad_screen">
+
+    <ImageButton
+        android:id="@+id/btnMenu"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginBottom="4dp"
+        android:background="@android:color/transparent"
+        android:contentDescription="@null"
+        android:padding="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_menu" />
+
+    <!-- android:layout_weight="1" -->
+    <include
+        android:id="@+id/displayPanel"
+        layout="@layout/display_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2" />
+
+    <!-- android:layout_weight="2" -->
+    <include
+        android:id="@+id/buttonsPanel"
+        layout="@layout/buttons_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="5" />
+
+</LinearLayout>
