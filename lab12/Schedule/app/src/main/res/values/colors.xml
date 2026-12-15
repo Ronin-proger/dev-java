@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple_500">#FFA33C26</color>
+    <color name="day_selected">#FFA33C26</color>
+    <color name="day_normal">#FF5A5A5A</color>
+    <color name="lesson_bg">#FFFFFFFF</color>
+    <color name="screen_bg">#FFFFFFFF</color>
+    <color name="time_color">#FFA33C26</color>
+    <color name="body_color">#FF333333</color>
+    <color name="line_color">#FFD9D9D9</color>
+    <color name="muted_color">#FF777777</color>
+</resources>

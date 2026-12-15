@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Расписание</string>
+    <string name="header_title">Расписание</string>
+    <string name="group_name">2-ПМИб-2</string>
+    <string name="week_numerator">Числитель</string>
+    <string name="week_denominator">Знаменатель</string>
+    <string name="empty_day">Пар нет</string>
+    <string name="day_title">%1$s</string>
+    <string name="lesson_format">%1$s\n%2$s · %3$s</string>
+
+    <string-array name="weekdays">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+    </string-array>
+</resources>
