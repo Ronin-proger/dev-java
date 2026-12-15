@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple_500">#FF2E7D32</color>
+    <!-- <color name="msg_me">#FFC8E6C9</color> -->
+    <color name="msg_me">#FFDCF8C6</color>
+    <!-- <color name="msg_other">#FFECEFF1</color> -->
+    <color name="msg_other">#FFFFFFFF</color>
+    <!-- <color name="chat_bg">#FFFAFAFA</color> -->
+    <color name="chat_bg">#FFECE5DD</color>
+    <color name="input_bg">#FFFFFFFF</color>
+    <color name="msg_text">#FF111111</color>
+    <color name="header_bg">#FF2E7D32</color>
+    <color name="header_text">#FFFFFFFF</color>
+</resources>

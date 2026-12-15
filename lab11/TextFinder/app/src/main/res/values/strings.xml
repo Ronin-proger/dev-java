@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TextFinder</string>
+    <string name="input_hint">Вставьте текст с почтами и ссылками</string>
+    <string name="links_off">Ссылки: выкл</string>
+    <string name="links_on">Ссылки: вкл</string>
+    <string name="emails_off">Почты: выкл</string>
+    <string name="emails_on">Почты: вкл</string>
+    <string name="search">Найти</string>
+    <string name="emails_title">Почты</string>
+    <string name="links_title">Ссылки</string>
+    <string name="empty_result">—</string>
+    <string name="search_disabled">Поиск выключен</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <string name="nothing_enabled">Включите поиск почт или ссылок</string>
+    <string name="empty_input">Сначала введите текст</string>
+    <string name="sample_text">Уважаемые студенты! Официальный сайт СПбГАСУ доступен по адресу https://www.spbgasu.ru. Приёмная комиссия: priem@spbgasu.ru, а также http://priem.spbgasu.ru. Расписание занятий опубликовано на https://schedule.spbgasu.ru и www.schedule.spbgasu.ru. Электронная библиотека: library@spbgasu.ru, https://library.spbgasu.ru, http://lib.spbgasu.ru/catalog. Деканат факультета: dean@spbgasu.ru, https://dean.spbgasu.ru. Студенческий портал: https://student.spbgasu.ru, www.student.spbgasu.ru. По вопросам оплаты пишите на finance@spbgasu.ru или обращайтесь на https://pay.spbgasu.ru. Научный отдел: research@spbgasu.ru, https://research.spbgasu.ru/publications. Международный отдел: international@spbgasu.ru, http://international.spbgasu.ru/apply. Ложные срабатывания: @spbgasu.ru, user@, http://, email@domain, www., https://. Спасибо за внимание!</string>
+</resources>
+

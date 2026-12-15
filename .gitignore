@@ -1,5 +1,8 @@
 *.class
-.idea/
-.vs/
 *.iml
+.idea/
+.gradle/
+.vs/
+local.properties
+**/build/
 out/

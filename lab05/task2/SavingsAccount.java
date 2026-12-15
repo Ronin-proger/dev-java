@@ -19,7 +19,6 @@ public class SavingsAccount extends Account {
         }
 //        balance -= amount;
 //        account.addMoney(amount);
-//        System.out.println("Перевод со сберегательного счета: " + amount);
         int before = balance;
         balance -= amount;
         int receiverBefore = account.getBalance();

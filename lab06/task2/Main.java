@@ -12,9 +12,8 @@ public class Main {
 
     public static Event[] getMovies() {
 //        return new Event[]{
-//                new Movie("Матрица", 1999, 16),
 //                new Movie(null, 2010, 12),
-//                new Movie("Начало", 0, 12)
+//                new Movie("x", 0, 12)
 //        };
         return new Event[]{
                 new Movie("Матрица", 1999, 16),
@@ -25,8 +24,7 @@ public class Main {
 
     public static Event[] getTheatres() {
 //        return new Event[]{
-//                new Theatre("Гамлет", 1603, 12),
-//                new Theatre("Чайка", 1896, 0)
+//                new Theatre("x", 1603, 0)
 //        };
         return new Event[]{
                 new Theatre("Гамлет", 1603, 12),

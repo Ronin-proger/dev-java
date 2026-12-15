@@ -21,8 +21,6 @@ public class CreditAccount extends Account {
         }
 //        balance -= amount;
 //        account.addMoney(amount);
-//        System.out.println("Перевод с кредитного счета: " + amount
-//                + ", баланс: " + balance);
         int before = balance;
         balance -= amount;
         int receiverBefore = account.getBalance();

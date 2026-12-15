@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_bg"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_pad">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="10dp"
+        android:text="@string/app_name"
+        android:textColor="@color/title_color"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etInput"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_input"
+        android:gravity="top|start"
+        android:hint="@string/input_hint"
+        android:inputType="textMultiLine"
+        android:minLines="4"
+        android:padding="@dimen/panel_pad" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/block_gap"
+        android:orientation="horizontal">
+
+        <ToggleButton
+            android:id="@+id/tgLinks"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textOff="@string/links_off"
+            android:textOn="@string/links_on" />
+
+        <ToggleButton
+            android:id="@+id/tgEmails"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:textOff="@string/emails_off"
+            android:textOn="@string/emails_on" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/block_gap"
+        android:text="@string/search" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="2"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/emails_title"
+            android:textColor="@color/title_color"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvEmails"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1"
+            android:autoLink="email"
+            android:background="@drawable/bg_panel"
+            android:padding="@dimen/panel_pad"
+            android:text="@string/empty_result" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/block_gap"
+            android:text="@string/links_title"
+            android:textColor="@color/title_color"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLinks"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1"
+            android:autoLink="web"
+            android:background="@drawable/bg_panel"
+            android:padding="@dimen/panel_pad"
+            android:text="@string/empty_result" />
+    </LinearLayout>
+</LinearLayout>

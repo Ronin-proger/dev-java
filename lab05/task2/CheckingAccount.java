@@ -28,7 +28,6 @@ public class CheckingAccount extends Account {
         }
 //        balance -= amount;
 //        account.addMoney(amount);
-//        System.out.println("Перевод с расчетного счета: " + amount);
         int before = balance;
         balance -= amount;
         int receiverBefore = account.getBalance();

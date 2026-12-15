@@ -281,8 +281,8 @@ public class MainActivity extends AppCompatActivity {
         }
         return String.valueOf(value);
     }
-    //if (Double.isNaN(value)) return "Ошибка";
-    //if (Double.isInfinite(value)) return "Ошибка";
+    //if (Double.isNaN(value)) return "Error";
+    //if (Double.isInfinite(value)) return "Error";
     //BigDecimal bd = BigDecimal.valueOf(value)
             //.stripTrailingZeros();
     //return bd.toPlainString();

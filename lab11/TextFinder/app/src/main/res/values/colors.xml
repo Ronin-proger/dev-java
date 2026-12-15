@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="purple_500">#FF1565C0</color>
+    <!-- <color name="panel_bg">#FFF5F7FA</color> -->
+    <color name="panel_bg">#FFEEF3F8</color>
+    <color name="panel_stroke">#FFCFD8DC</color>
+    <color name="title_color">#FF37474F</color>
+    <color name="screen_bg">#FFF7F9FC</color>
+</resources>
