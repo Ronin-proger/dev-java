@@ -1,5 +1,7 @@
 public class Main {
 
+    private static final int EMPTY = 0;
+
     public static void main(String[] args) {
         Event[] movies = getMovies();
         Event[] theatres = getTheatres();
@@ -37,8 +39,8 @@ public class Main {
         for (int i = 0; i < events.length; i++) {
             Event event = events[i];
             if (event.getTitle() == null
-                    || event.getReleaseYear() == 0
-                    || event.getAge() == 0) {
+                    || event.getReleaseYear() == EMPTY
+                    || event.getAge() == EMPTY) {
                 throw new RuntimeException(event.toString());
             }
         }

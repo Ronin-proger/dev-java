@@ -2,6 +2,8 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static final int MIN_AGE = 18;
+
     public static void main(String[] args)
             throws UserNotFoundException, AccessDeniedException {
 //        Scanner scanner = new Scanner(System.in);
@@ -38,7 +40,7 @@ public class Main {
     }
 
     public static void validateUser(User user) throws AccessDeniedException {
-        if (user.getAge() < 18) {
+        if (user.getAge() < MIN_AGE) {
             throw new AccessDeniedException("Возраст меньше 18 лет");
         }
     }
