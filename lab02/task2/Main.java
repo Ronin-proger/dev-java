@@ -2,6 +2,9 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static final double EPS = 0.000001;
+    private static final double HALF = 0.5;
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -43,7 +46,7 @@ public class Main {
             diff = -diff;
         }
 
-        if (diff < 0.000001) {
+        if (diff < EPS) {
             System.out.println("Результат: числа равны");
         } else if (first > second) {
             System.out.println("Результат: первое число больше");
@@ -59,9 +62,9 @@ public class Main {
 
         long whole = (long) number;
         double fraction = number - whole;
-        if (fraction >= 0.5) {
+        if (fraction >= HALF) {
             whole++;
-        } else if (fraction <= -0.5) {
+        } else if (fraction <= -HALF) {
             whole--;
         }
 

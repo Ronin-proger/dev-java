@@ -2,6 +2,10 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static final double USN_INCOME_RATE = 0.06;
+    private static final double USN_PROFIT_RATE = 0.15;
+    private static final int ZERO = 0;
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int income = 0;
@@ -20,7 +24,7 @@ public class Main {
                 System.out.println("Введите сумму дохода:");
                 int value = scanner.nextInt();
                 scanner.nextLine();
-                if (value < 0) {
+                if (value < ZERO) {
                     System.out.println("Сумма не может быть отрицательной");
                     continue;
                 }
@@ -29,7 +33,7 @@ public class Main {
                 System.out.println("Введите сумму расхода:");
                 int value = scanner.nextInt();
                 scanner.nextLine();
-                if (value < 0) {
+                if (value < ZERO) {
                     System.out.println("Сумма не может быть отрицательной");
                     continue;
                 }
@@ -52,15 +56,15 @@ public class Main {
     }
 
     public static double calcUsnIncome(int income) {
-        return income * 0.06;
+        return income * USN_INCOME_RATE;
     }
 
     public static double calcUsnIncomeMinusExpense(int income, int expense) {
         int base = income - expense;
-        if (base < 0) {
-            base = 0;
+        if (base < ZERO) {
+            base = ZERO;
         }
-        return base * 0.15;
+        return base * USN_PROFIT_RATE;
     }
 
     public static void chooseTaxSystem(int income, int expense) {
