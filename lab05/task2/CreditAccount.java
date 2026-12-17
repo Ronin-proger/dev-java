@@ -5,7 +5,7 @@ public class CreditAccount extends Account {
     }
 
     public void pay(int amount) {
-        if (amount <= 0) {
+        if (amount <= ZERO) {
             System.out.println("Сумма платежа должна быть больше 0");
             return;
         }
@@ -15,7 +15,7 @@ public class CreditAccount extends Account {
     }
 
     public void transfer(Account account, int amount) {
-        if (amount <= 0) {
+        if (amount <= ZERO) {
             System.out.println("Сумма перевода должна быть больше 0");
             return;
         }
@@ -35,11 +35,11 @@ public class CreditAccount extends Account {
     }
 
     public void addMoney(int amount) {
-        if (amount <= 0) {
+        if (amount <= ZERO) {
             System.out.println("Сумма пополнения должна быть больше 0");
             return;
         }
-        if (balance + amount > 0) {
+        if (balance + amount > ZERO) {
             System.out.println("Кредитный счет не может уходить в плюс");
             return;
         }

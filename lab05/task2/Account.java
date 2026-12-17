@@ -1,5 +1,7 @@
 public abstract class Account {
 
+    protected static final int ZERO = 0;
+
     protected int balance;
 
     public Account(int balance) {

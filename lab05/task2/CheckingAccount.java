@@ -5,7 +5,7 @@ public class CheckingAccount extends Account {
     }
 
     public void pay(int amount) {
-        if (amount <= 0) {
+        if (amount <= ZERO) {
             System.out.println("Сумма платежа должна быть больше 0");
             return;
         }
@@ -18,7 +18,7 @@ public class CheckingAccount extends Account {
     }
 
     public void transfer(Account account, int amount) {
-        if (amount <= 0) {
+        if (amount <= ZERO) {
             System.out.println("Сумма перевода должна быть больше 0");
             return;
         }
@@ -41,7 +41,7 @@ public class CheckingAccount extends Account {
     }
 
     public void addMoney(int amount) {
-        if (amount <= 0) {
+        if (amount <= ZERO) {
             System.out.println("Сумма пополнения должна быть больше 0");
             return;
         }
