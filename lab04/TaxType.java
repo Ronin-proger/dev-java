@@ -1,6 +1,8 @@
 public class TaxType {
 
+    private static final double NO_TAX = 0.0;
+
     public double calculateTaxFor(double amount) {
-        return 0.0;
+        return NO_TAX;
     }
 }
