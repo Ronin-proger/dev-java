@@ -4,6 +4,10 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static final int STOP_FLOOR = 0;
+    private static final int MIN_FLOOR = 1;
+    private static final int MAX_FLOOR = 25;
+
     public static void main(String[] args) {
         Queue<Integer> floors = new LinkedList<>();
         Scanner scanner = new Scanner(System.in);
@@ -20,13 +24,13 @@ public class Main {
                 continue;
             }
 
-            if (floor == 0) {
+            if (floor == STOP_FLOOR) {
 //                break;
-                floors.add(0);
+                floors.add(STOP_FLOOR);
                 break;
             }
 
-            if (floor < 1 || floor > 25) {
+            if (floor < MIN_FLOOR || floor > MAX_FLOOR) {
                 System.out.println("Такого этажа нет в доме");
                 continue;
             }
