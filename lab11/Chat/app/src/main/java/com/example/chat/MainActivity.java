@@ -1,10 +1,9 @@
 package com.example.chat;
 
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -34,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
     private Button btnSend;
     private RadioGroup rgSender;
     private RadioButton rbMe;
+    private LayoutInflater inflater;
 
 //    private ArrayList<String> texts;
 //    private ArrayList<Integer> mineFlags;
@@ -52,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
         btnSend = findViewById(R.id.btnSend);
         rgSender = findViewById(R.id.rgSender);
         rbMe = findViewById(R.id.rbMe);
+        inflater = LayoutInflater.from(this);
 
         ViewCompat.setOnApplyWindowInsetsListener(headerBar, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
@@ -134,12 +135,32 @@ public class MainActivity extends AppCompatActivity {
         messagesBox.addView(makeBubble(message));
     }
 
+//    private TextView makeBubble(Message message) {
+//        TextView tv = new TextView(this);
+//        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+//                ViewGroup.LayoutParams.WRAP_CONTENT,
+//                ViewGroup.LayoutParams.WRAP_CONTENT);
+//        params.topMargin = dp(8);
+//        if (message.isMine()) {
+//            params.gravity = Gravity.END;
+//            tv.setBackgroundResource(R.drawable.bg_msg_me);
+//        } else {
+//            params.gravity = Gravity.START;
+//            tv.setBackgroundResource(R.drawable.bg_msg_other);
+//        }
+//        tv.setLayoutParams(params);
+//        tv.setText(message.getText());
+//        tv.setTextColor(getColor(R.color.msg_text));
+//        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+//        tv.setPadding(dp(12), dp(8), dp(12), dp(8));
+//        return tv;
+//    }
+
     private TextView makeBubble(Message message) {
-        TextView tv = new TextView(this);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = dp(8);
+        TextView tv = (TextView) inflater.inflate(
+                R.layout.item_message, messagesBox, false);
+        LinearLayout.LayoutParams params =
+                (LinearLayout.LayoutParams) tv.getLayoutParams();
         if (message.isMine()) {
             params.gravity = Gravity.END;
             tv.setBackgroundResource(R.drawable.bg_msg_me);
@@ -149,9 +170,6 @@ public class MainActivity extends AppCompatActivity {
         }
         tv.setLayoutParams(params);
         tv.setText(message.getText());
-        tv.setTextColor(getColor(R.color.msg_text));
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        tv.setPadding(dp(12), dp(8), dp(12), dp(8));
         return tv;
     }
 
