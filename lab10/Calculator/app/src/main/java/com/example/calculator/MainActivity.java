@@ -11,12 +11,7 @@ public class MainActivity extends AppCompatActivity {
 
     private TextView tvExpression;
     private TextView tvResult;
-
-    private String current = "0";
-    private String expression = "";
-    private String pendingOp = "";
-    private double leftValue = 0;
-    private boolean freshNumber = true;
+    private Calculator calculator;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,8 +20,8 @@ public class MainActivity extends AppCompatActivity {
 
         tvExpression = findViewById(R.id.tvExpression);
         tvResult = findViewById(R.id.tvResult);
-        tvExpression.setText("");
-        tvResult.setText("0");
+        calculator = new Calculator();
+        showDisplay();
 
         bindDigit(R.id.btn0, "0");
         bindDigit(R.id.btn1, "1");
@@ -42,55 +37,64 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnDot).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                addDot();
+                calculator.addDot();
+                showDisplay();
             }
         });
         findViewById(R.id.btnClear).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                clearAll();
+                calculator.clearAll();
+                showDisplay();
             }
         });
         findViewById(R.id.btnCe).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                clearEntry();
+                calculator.clearEntry();
+                showDisplay();
             }
         });
         findViewById(R.id.btnBackspace).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                backspace();
+                calculator.backspace();
+                showDisplay();
             }
         });
         findViewById(R.id.btnSign).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                toggleSign();
+                calculator.toggleSign();
+                showDisplay();
             }
         });
         findViewById(R.id.btnPercent).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                applyPercent();
+                calculator.applyPercent();
+                showDisplay();
             }
         });
         findViewById(R.id.btnInv).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                applyUnary("1/x");
+                calculator.applyUnary("1/x");
+                showDisplay();
             }
         });
         findViewById(R.id.btnSquare).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                applyUnary("x2");
+                calculator.applyUnary("x2");
+                showDisplay();
             }
         });
         findViewById(R.id.btnSqrt).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                applyUnary("sqrt");
+                calculator.applyUnary("sqrt");
+                showDisplay();
             }
         });
         findViewById(R.id.btnMenu).setOnClickListener(new View.OnClickListener() {
@@ -107,7 +111,8 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnEquals).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                calcEquals();
+                calculator.calcEquals();
+                showDisplay();
             }
         });
     }
@@ -117,7 +122,8 @@ public class MainActivity extends AppCompatActivity {
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                addDigit(digit);
+                calculator.addDigit(digit);
+                showDisplay();
             }
         });
     }
@@ -127,163 +133,14 @@ public class MainActivity extends AppCompatActivity {
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                setOperation(op);
+                calculator.setOperation(op);
+                showDisplay();
             }
         });
     }
 
-    private void addDigit(String digit) {
-        if (freshNumber || current.equals("0")) {
-            current = digit;
-            freshNumber = false;
-        } else {
-            current = current + digit;
-        }
-        tvResult.setText(current);
+    private void showDisplay() {
+        tvExpression.setText(calculator.getExpression());
+        tvResult.setText(calculator.getCurrent());
     }
-
-    private void addDot() {
-        if (freshNumber) {
-            current = "0.";
-            freshNumber = false;
-        } else if (!current.contains(".")) {
-            current = current + ".";
-        }
-        tvResult.setText(current);
-    }
-
-    private void clearAll() {
-        current = "0";
-        expression = "";
-        pendingOp = "";
-        leftValue = 0;
-        freshNumber = true;
-        tvExpression.setText("");
-        tvResult.setText("0");
-    }
-
-    private void clearEntry() {
-        current = "0";
-        freshNumber = true;
-        tvResult.setText("0");
-    }
-
-    private void backspace() {
-        if (freshNumber) {
-            return;
-        }
-        if (current.length() <= 1) {
-            current = "0";
-            freshNumber = true;
-        } else {
-            current = current.substring(0, current.length() - 1);
-        }
-        tvResult.setText(current);
-    }
-
-    private void toggleSign() {
-        if (current.equals("0") || current.equals("0.")) {
-            return;
-        }
-        if (current.startsWith("-")) {
-            current = current.substring(1);
-        } else {
-            current = "-" + current;
-        }
-        tvResult.setText(current);
-        freshNumber = false;
-    }
-
-    private void applyPercent() {
-        double value = Double.parseDouble(current);
-        value = value / 100.0;
-        current = formatNumber(value);
-        tvResult.setText(current);
-        freshNumber = true;
-    }
-
-    private void applyUnary(String kind) {
-        double value = Double.parseDouble(current);
-        double result = value;
-        if (kind.equals("1/x")) {
-            if (value == 0) {
-                result = 0;
-            } else {
-                result = 1.0 / value;
-            }
-        } else if (kind.equals("x2")) {
-            result = value * value;
-        } else if (kind.equals("sqrt")) {
-            if (value < 0) {
-                result = 0;
-            } else {
-                result = Math.sqrt(value);
-            }
-        }
-        current = formatNumber(result);
-        tvResult.setText(current);
-        freshNumber = true;
-    }
-
-    private void setOperation(String op) {
-        double value = Double.parseDouble(current);
-        if (!pendingOp.isEmpty() && !freshNumber) {
-            leftValue = calc(leftValue, value, pendingOp);
-            current = formatNumber(leftValue);
-            tvResult.setText(current);
-        } else {
-            leftValue = value;
-        }
-        pendingOp = op;
-        expression = formatNumber(leftValue) + " " + op;
-        tvExpression.setText(expression);
-        freshNumber = true;
-    }
-
-    private void calcEquals() {
-        if (pendingOp.isEmpty()) {
-            return;
-        }
-        double right = Double.parseDouble(current);
-        double result = calc(leftValue, right, pendingOp);
-        expression = formatNumber(leftValue) + " " + pendingOp + " "
-                + formatNumber(right);
-        tvExpression.setText(expression);
-        current = formatNumber(result);
-        tvResult.setText(current);
-        pendingOp = "";
-        leftValue = result;
-        freshNumber = true;
-    }
-
-    private double calc(double left, double right, String op) {
-        if (op.equals("+")) {
-            return left + right;
-        }
-        if (op.equals("−")) {
-            return left - right;
-        }
-        if (op.equals("×")) {
-            return left * right;
-        }
-        if (op.equals("÷")) {
-            if (right == 0) {
-                return 0;
-            }
-            return left / right;
-        }
-        return right;
-    }
-
-    private String formatNumber(double value) {
-        if (value == (long) value) {
-            return String.valueOf((long) value);
-        }
-        return String.valueOf(value);
-    }
-    //if (Double.isNaN(value)) return "Error";
-    //if (Double.isInfinite(value)) return "Error";
-    //BigDecimal bd = BigDecimal.valueOf(value)
-            //.stripTrailingZeros();
-    //return bd.toPlainString();
 }

@@ -18,22 +18,6 @@ public class MainActivity extends AppCompatActivity {
 
     private static final int TICK_MS = 1000;
 
-    private final String[] titles = {
-            "Title",
-            "Title",
-            "Title"
-    };
-    private final String[] artists = {
-            "Artist",
-            "Artist",
-            "Artist"
-    };
-    private final int[] durations = {
-            190,
-            145,
-            210
-    };
-
     private TextView tvTitle;
     private TextView tvArtist;
     private TextView tvTimeStart;
@@ -45,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageButton btnRepeat;
 
     private Handler handler;
+    private Playlist playlist;
     private int trackIndex;
     private int position;
     private boolean playing;
@@ -58,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
             if (!playing) {
                 return;
             }
-            if (position >= durations[trackIndex]) {
+            if (position >= playlist.getDuration(trackIndex)) {
                 stopPlayback();
                 return;
             }
@@ -88,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
         ImageButton btnMenu = findViewById(R.id.btnMenu);
 
         handler = new Handler(Looper.getMainLooper());
+        playlist = new Playlist();
         trackIndex = 0;
         position = 0;
         playing = false;
@@ -147,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 repeat = !repeat;
                 if (repeat) {
-                    btnRepeat.setColorFilter(0xFF4F8FC9);
+                    btnRepeat.setColorFilter(getColor(R.color.accent));
                 } else {
                     btnRepeat.clearColorFilter();
                 }
@@ -202,7 +188,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startPlayback() {
-        if (position >= durations[trackIndex]) {
+        if (position >= playlist.getDuration(trackIndex)) {
             position = 0;
         }
         playing = true;
@@ -219,7 +205,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void stopPlayback() {
         playing = false;
-        position = durations[trackIndex];
+        position = playlist.getDuration(trackIndex);
         handler.removeCallbacks(tick);
         updatePlayButton();
         updateProgress();
@@ -228,12 +214,10 @@ public class MainActivity extends AppCompatActivity {
     private void changeTrack(int step) {
         boolean wasPlaying = playing;
         pausePlayback();
-        trackIndex = trackIndex + step;
-        if (trackIndex < 0) {
-            trackIndex = titles.length - 1;
-        }
-        if (trackIndex >= titles.length) {
-            trackIndex = 0;
+        if (step < 0) {
+            trackIndex = playlist.prevIndex(trackIndex);
+        } else {
+            trackIndex = playlist.nextIndex(trackIndex);
         }
         position = 0;
         showTrack();
@@ -244,10 +228,10 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showTrack() {
-        tvTitle.setText(titles[trackIndex]);
-        tvArtist.setText(artists[trackIndex]);
-        seekBar.setMax(durations[trackIndex]);
-        tvTimeEnd.setText(formatTime(durations[trackIndex]));
+        tvTitle.setText(playlist.getTitle(trackIndex));
+        tvArtist.setText(playlist.getArtist(trackIndex));
+        seekBar.setMax(playlist.getDuration(trackIndex));
+        tvTimeEnd.setText(formatTime(playlist.getDuration(trackIndex)));
     }
 
     private void updateProgress() {
