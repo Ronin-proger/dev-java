@@ -1,12 +1,12 @@
-package com.example.schedule;
+package com.example.schedule.model;
 
 public class Lesson {
 
-    public enum Week {
-        BOTH,
-        NUMERATOR,
-        DENOMINATOR
-    }
+//    public enum Week {
+//        BOTH,
+//        NUMERATOR,
+//        DENOMINATOR
+//    }
 
     private final String time;
     private final String subject;
@@ -43,13 +43,20 @@ public class Lesson {
         return teacher;
     }
 
-    public boolean matchesWeek(boolean numerator) {
-        if (week == Week.NUMERATOR) {
-            return numerator;
+//    public boolean matchesWeek(boolean numerator) {
+//        if (week == Week.NUMERATOR) {
+//            return numerator;
+//        }
+//        if (week == Week.DENOMINATOR) {
+//            return !numerator;
+//        }
+//        return true;
+//    }
+
+    public boolean matchesWeek(Week currentWeek) {
+        if (week == Week.BOTH) {
+            return true;
         }
-        if (week == Week.DENOMINATOR) {
-            return !numerator;
-        }
-        return true;
+        return week == currentWeek;
     }
 }

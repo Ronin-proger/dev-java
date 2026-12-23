@@ -1,12 +1,9 @@
 package com.example.schedule;
 
 import android.content.res.ColorStateList;
-import android.graphics.Typeface;
 import android.os.Bundle;
-import android.util.TypedValue;
-import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
@@ -15,6 +12,10 @@ import android.widget.ToggleButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
+
+import com.example.schedule.model.Lesson;
+import com.example.schedule.model.Timetable;
+import com.example.schedule.model.Week;
 
 import java.util.List;
 
@@ -27,13 +28,15 @@ public class MainActivity extends AppCompatActivity {
     private LinearLayout daysRow;
     private LinearLayout lessonsContainer;
     private TextView tvDayTitle;
+    private TextView tvEmptyDay;
 
     private Timetable timetable;
     private String[] dayNames;
     private Button[] dayButtons;
+    private LayoutInflater inflater;
 
     private int selectedDay;
-    private boolean numerator;
+    private Week currentWeek;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,15 +48,18 @@ public class MainActivity extends AppCompatActivity {
         daysRow = findViewById(R.id.daysRow);
         lessonsContainer = findViewById(R.id.lessonsContainer);
         tvDayTitle = findViewById(R.id.tvDayTitle);
+        tvEmptyDay = findViewById(R.id.tvEmptyDay);
+        inflater = LayoutInflater.from(this);
 
         timetable = new Timetable();
         dayNames = getResources().getStringArray(R.array.weekdays);
         selectedDay = 0;
-        numerator = true;
+        currentWeek = Week.NUMERATOR;
 
         if (savedInstanceState != null) {
             selectedDay = savedInstanceState.getInt(KEY_DAY, 0);
-            numerator = savedInstanceState.getBoolean(KEY_NUMERATOR, true);
+            boolean numerator = savedInstanceState.getBoolean(KEY_NUMERATOR, true);
+            currentWeek = numerator ? Week.NUMERATOR : Week.DENOMINATOR;
             tgWeekType.setChecked(numerator);
         }
 
@@ -64,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onCheckedChanged(CompoundButton buttonView,
                             boolean isChecked) {
-                        numerator = isChecked;
+                        currentWeek = isChecked ? Week.NUMERATOR : Week.DENOMINATOR;
                         showLessons();
                     }
                 });
@@ -76,23 +82,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(KEY_DAY, selectedDay);
-        outState.putBoolean(KEY_NUMERATOR, numerator);
+        outState.putBoolean(KEY_NUMERATOR, currentWeek == Week.NUMERATOR);
     }
 
     private void buildDayButtons() {
         dayButtons = new Button[dayNames.length];
-        int margin = dp(4);
-        int width = (int) getResources().getDimension(R.dimen.day_btn_w);
 
         for (int i = 0; i < dayNames.length; i++) {
             final int dayIndex = i;
-            Button button = new Button(this);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    width, ViewGroup.LayoutParams.WRAP_CONTENT);
-            params.setMargins(margin, 0, margin, 0);
-            button.setLayoutParams(params);
+            Button button = (Button) inflater.inflate(R.layout.item_day, daysRow, false);
             button.setText(dayNames[i]);
-            button.setAllCaps(false);
             button.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -120,62 +119,49 @@ public class MainActivity extends AppCompatActivity {
     private void showLessons() {
         lessonsContainer.removeAllViews();
 
-        List<Lesson> lessons = timetable.getLessons(selectedDay, numerator);
+        List<Lesson> lessons = timetable.getLessons(selectedDay, currentWeek);
         tvDayTitle.setText(getString(R.string.day_title, dayNames[selectedDay]));
 
         if (lessons.isEmpty()) {
-            TextView empty = new TextView(this);
-            empty.setText(R.string.empty_day);
-            empty.setTextColor(getColor(R.color.muted_color));
-            empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            empty.setGravity(Gravity.CENTER);
-            empty.setPadding(0, dp(24), 0, 0);
-            lessonsContainer.addView(empty);
+            tvEmptyDay.setVisibility(View.VISIBLE);
             return;
         }
 
+        tvEmptyDay.setVisibility(View.GONE);
         for (int i = 0; i < lessons.size(); i++) {
             lessonsContainer.addView(createLessonView(lessons.get(i)));
         }
     }
 
+//    private View createLessonView(Lesson lesson) {
+//        LinearLayout block = new LinearLayout(this);
+//        block.setOrientation(LinearLayout.VERTICAL);
+//        int pad = (int) getResources().getDimension(R.dimen.lesson_pad);
+//        block.setPadding(pad, pad, pad, pad);
+//        block.setBackgroundResource(R.drawable.bg_lesson);
+//        TextView tvTime = new TextView(this);
+//        tvTime.setText(lesson.getTime());
+//        TextView tvBody = new TextView(this);
+//        tvBody.setText(getString(
+//                R.string.lesson_format,
+//                lesson.getSubject(),
+//                lesson.getRoom(),
+//                lesson.getTeacher()));
+//        block.addView(tvTime);
+//        block.addView(tvBody);
+//        return block;
+//    }
+
     private View createLessonView(Lesson lesson) {
-        LinearLayout block = new LinearLayout(this);
-        block.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        int gap = (int) getResources().getDimension(R.dimen.lesson_gap);
-        params.setMargins(0, 0, 0, gap);
-        block.setLayoutParams(params);
-
-        int pad = (int) getResources().getDimension(R.dimen.lesson_pad);
-        block.setPadding(pad, pad, pad, pad);
-        block.setBackgroundResource(R.drawable.bg_lesson);
-
-        TextView tvTime = new TextView(this);
+        View block = inflater.inflate(R.layout.item_lesson, lessonsContainer, false);
+        TextView tvTime = block.findViewById(R.id.tvLessonTime);
+        TextView tvBody = block.findViewById(R.id.tvLessonBody);
         tvTime.setText(lesson.getTime());
-        tvTime.setTypeface(Typeface.DEFAULT_BOLD);
-        tvTime.setTextColor(getColor(R.color.time_color));
-        tvTime.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-
-        TextView tvBody = new TextView(this);
         tvBody.setText(getString(
                 R.string.lesson_format,
                 lesson.getSubject(),
                 lesson.getRoom(),
                 lesson.getTeacher()));
-        tvBody.setTextColor(getColor(R.color.body_color));
-        tvBody.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        tvBody.setPadding(0, dp(4), 0, 0);
-
-        block.addView(tvTime);
-        block.addView(tvBody);
         return block;
-    }
-
-    private int dp(int value) {
-        float density = getResources().getDisplayMetrics().density;
-        return Math.round(value * density);
     }
 }
