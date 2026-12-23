@@ -1,3 +1,10 @@
+package users;
+
+import roles.Administrator;
+import roles.Librarian;
+import roles.Reader;
+import roles.Supplier;
+
 public class LibrarianAdmin implements Librarian, Administrator {
 
     private String name;

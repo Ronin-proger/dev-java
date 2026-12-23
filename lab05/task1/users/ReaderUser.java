@@ -1,3 +1,8 @@
+package users;
+
+import roles.Administrator;
+import roles.Reader;
+
 public class ReaderUser implements Reader {
 
     private String name;

@@ -1,3 +1,5 @@
+package bank;
+
 public class CreditAccount extends Account {
 
     public CreditAccount(int balance) {

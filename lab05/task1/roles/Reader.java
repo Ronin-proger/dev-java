@@ -1,3 +1,5 @@
+package roles;
+
 public interface Reader {
 
     String getName();

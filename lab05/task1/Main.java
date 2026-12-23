@@ -1,3 +1,7 @@
+import users.LibrarianAdmin;
+import users.ReaderUser;
+import users.SupplierReader;
+
 public class Main {
 
     public static void main(String[] args) {

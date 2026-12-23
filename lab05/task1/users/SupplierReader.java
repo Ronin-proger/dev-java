@@ -1,3 +1,10 @@
+package users;
+
+import roles.Administrator;
+import roles.Librarian;
+import roles.Reader;
+import roles.Supplier;
+
 public class SupplierReader implements Supplier, Reader {
 
     private String name;
