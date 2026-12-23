@@ -4,8 +4,16 @@ public class Contact {
     private String phone;
 
     public Contact(String name, String phone) {
-        this.name = name;
-        this.phone = phone;
+        if (name == null || name.trim().isEmpty()) {
+            this.name = "Без имени";
+        } else {
+            this.name = name.trim();
+        }
+        if (phone == null || phone.trim().isEmpty()) {
+            this.phone = "";
+        } else {
+            this.phone = phone.trim();
+        }
     }
 
     public String getName() {

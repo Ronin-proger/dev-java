@@ -5,7 +5,7 @@ import java.util.List;
 public class PhoneBook {
 
     private HashMap<String, List<Contact>> groups = new HashMap<>();
-    private HashMap<String, Contact> byPhone = new HashMap<>();
+    private HashMap<String, Contact> contactByPhone = new HashMap<>();
 
     public void addGroup(String groupName) {
         if (!groups.containsKey(groupName)) {
@@ -14,13 +14,16 @@ public class PhoneBook {
     }
 
     public void addContact(String groupName, Contact contact) {
+        if (contact == null || contact.getPhone().isEmpty()) {
+            return;
+        }
         addGroup(groupName);
         List<Contact> contacts = groups.get(groupName);
         if (contacts.contains(contact)) {
             return;
         }
         contacts.add(contact);
-        byPhone.put(contact.getPhone(), contact);
+        contactByPhone.put(contact.getPhone(), contact);
     }
 
     public List<Contact> findByGroup(String groupName) {
@@ -32,7 +35,7 @@ public class PhoneBook {
     }
 
     public Contact findByPhone(String phone) {
-        return byPhone.get(phone);
+        return contactByPhone.get(phone);
     }
 
     public void printGroups() {
